@@ -1,0 +1,30 @@
+#!/bin/sh
+# Pre-commit hook: TypeScript compile check + Vite build check
+# Catches syntax errors before they get committed
+
+echo "Running pre-commit checks..."
+
+# Check if UI files were changed
+CHANGED=$(git diff --cached --name-only --diff-filter=ACM | grep "ui/src/" || true)
+
+if [ -n "$CHANGED" ]; then
+  echo "UI files changed — running TypeScript check..."
+  cd ui
+
+  # TypeScript compile check (no emit, just type-check)
+  npx tsc --noEmit --pretty 2>&1
+  TSC_EXIT=$?
+
+  cd ..
+
+  if [ $TSC_EXIT -ne 0 ]; then
+    echo ""
+    echo "❌ TypeScript errors found. Fix them before committing."
+    exit 1
+  fi
+
+  echo "✓ TypeScript check passed"
+fi
+
+echo "✓ Pre-commit checks passed"
+exit 0

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicegui/tauri-v2/main/core/tauri-utils/schema.json",
+  "identifier": "default",
+  "description": "Default permissions for reflog desktop app",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open"
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "reflog-app"
+version = "0.1.0"
+edition = "2021"
+description = "Local engineering dashboard — Tauri desktop app"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+rusqlite = { version = "0.31", features = ["bundled"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+glob = "0.3"
+regex = "1"
+rand = "0.8"
+dirs = "5"
+portable-pty = "0.8"

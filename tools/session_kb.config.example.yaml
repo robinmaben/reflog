@@ -1,0 +1,26 @@
+# Optional personal mappings for tools/session_kb.py.
+# Copy this file to session_kb.config.yaml (gitignored) and edit it for your repos.
+# Everything here is a fictional "contoso" example. The committed code ships
+# generic defaults, so this file is optional.
+
+# Normalize raw repo identifiers (substring match, lowercased) to a display name.
+known_repos:
+  contoso-web: Contoso-Web
+  contoso-api: contoso-api
+  control-center: reflog
+  reflog: reflog
+
+# Path segments that are containers, not real repos. These trigger
+# content-based repo inference from checkpoint text.
+generic_repos: [Projects, workspace1, workspace2, workspace3]
+
+# When the repo is generic, guess the real repo from content keywords.
+content_repo_hints:
+  - [Contoso-Web, [contoso-web, storefront, checkout]]
+  - [contoso-api, [contoso-api, orders service, payments]]
+
+# Classify a session's privacy tier from its path/repo signals.
+privacy:
+  personal_repos: [reflog]           # repos you own -> "personal"
+  personal_markers: []               # extra substrings that mean "personal"
+  work_markers: [defaultcollection]  # substrings that mean "work-local"

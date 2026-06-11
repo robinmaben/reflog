@@ -1,0 +1,23 @@
+# reflog.yaml — process definitions for the Workspace supervisor
+# Processes defined here are managed from the Workspace sidebar.
+
+processes:
+  - name: dev-server
+    command: npm
+    args: [run, dev]
+    cwd: .          # relative to repo root or absolute path
+    env:
+      PORT: "5173"
+    restart: on-crash   # "always" | "on-crash" | "never"
+
+  - name: api-server
+    command: python
+    args: [-m, uvicorn, app.main:app, --reload]
+    cwd: ./backend
+    restart: on-crash
+
+  # - name: worker
+  #   command: cargo
+  #   args: [run, --bin, worker]
+  #   cwd: .
+  #   restart: always

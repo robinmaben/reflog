@@ -1,0 +1,39 @@
+# reflog — Configuration Template
+# Copy this file to config.yaml and fill in your values.
+# config.yaml is gitignored and contains your local settings.
+
+ado:
+  org: YOUR_ADO_ORG                          # e.g. myorg
+  project: YOUR_ADO_PROJECT                  # e.g. MyProject
+  project_id: YOUR_PROJECT_GUID              # from ADO MCP or API
+  base_url: https://YOUR_ORG.visualstudio.com/DefaultCollection/YOUR_PROJECT
+  api_version: "7.0"
+
+user:
+  display_name: YOUR_NAME                    # e.g. Your Name
+  id: YOUR_ADO_USER_ID                       # GUID from ADO identity
+  email: USER_EMAIL                          # e.g. you@example.com
+
+projects_root: ~/Projects
+
+repos:
+  # Add your repos here. Example:
+  # my-repo:
+  #   guid: REPO_GUID
+  #   default_branch: main
+  #   paths:
+  #     - workspace1\my-repo
+  #   worktree_root: workspace1\my-repo.worktrees  # or null
+  #   pipelines:
+  #     - { id: 12345, name: "my-repo-PR", category: pr, default: true }
+
+todo:
+  source: ''                                 # Optional: path to your Todo.md (Obsidian, etc.)
+  output: ~/.reflog/tasks.md                 # Default: ~/.reflog/tasks.md
+
+db:
+  path: control-center.db
+
+dashboard:
+  port: 8000                                 # FastAPI API port (web mode); UI runs on 5173
+  refresh_interval_seconds: 300

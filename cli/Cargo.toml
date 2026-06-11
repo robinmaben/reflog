@@ -1,0 +1,23 @@
+[package]
+name = "reflog-cli"
+version = "0.1.0"
+edition = "2021"
+description = "reflog CLI — local engineering dashboard from the terminal"
+license = "MIT"
+
+[[bin]]
+name = "reflog-cli"
+path = "src/main.rs"
+
+[dependencies]
+reflog-core = { path = "../core" }
+clap = { version = "4", features = ["derive"] }
+tabled = "0.17"
+tokio = { version = "1", features = ["full"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = { version = "0.4" }
+serde_json = "1"
+inquire = "0.7"
+crossterm = "0.28"
+colored = "2"
+ratatui = "0.29"
